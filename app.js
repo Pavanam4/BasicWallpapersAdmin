@@ -491,6 +491,10 @@ function switchTab(tabId) {
     title.innerText = 'Cursor Management & Upload';
     sub.innerText = 'Upload, preview, test, and moderate custom mouse cursor packs for Windows desktop clients';
     fetchAdminCursors();
+  } else if (tabId === 'seeder') {
+    title.innerText = 'Seeder Music Admin';
+    sub.innerText = 'Push notifications, manage OTA updates & APK size, and review Help & Feedback reports';
+    if (typeof loadSeederAdmin === 'function') loadSeederAdmin();
   }
 }
 

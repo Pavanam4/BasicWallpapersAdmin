@@ -93,6 +93,12 @@
           <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
           Cursor Management & Upload
         </button>
+        <div style="height: 1px; background: rgba(255,255,255,0.08); margin: 10px 8px;"></div>
+        <button class="nav-btn" id="btn-tab-seeder" onclick="switchTab('seeder')" style="position:relative">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          Seeder
+          <span id="seeder-feedback-badge" style="display:none;background:#7F56D9;color:#fff;font-size:0.65rem;font-weight:700;padding:2px 7px;border-radius:10px;margin-left:auto;">0</span>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
@@ -829,6 +835,118 @@
           </div>
         </section>
 
+        <!-- SEEDER MUSIC ADMIN TAB -->
+        <section class="tab-content" id="tab-seeder">
+          <!-- Stats Row -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:22px;">
+            <div class="glass-panel" style="padding:18px 20px;">
+              <div style="font-size:0.75rem;color:#98A2B3;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">Feedback Reports</div>
+              <div id="seeder-stat-feedback" style="font-size:1.75rem;font-weight:800;color:#fff;">—</div>
+            </div>
+            <div class="glass-panel" style="padding:18px 20px;">
+              <div style="font-size:0.75rem;color:#98A2B3;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">Notifications Sent</div>
+              <div id="seeder-stat-notifs" style="font-size:1.75rem;font-weight:800;color:#fff;">—</div>
+            </div>
+            <div class="glass-panel" style="padding:18px 20px;">
+              <div style="font-size:0.75rem;color:#98A2B3;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">Latest Version</div>
+              <div id="seeder-stat-version" style="font-size:1.75rem;font-weight:800;color:#a78bfa;">—</div>
+            </div>
+            <div class="glass-panel" style="padding:18px 20px;">
+              <div style="font-size:0.75rem;color:#98A2B3;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">Update Size</div>
+              <div id="seeder-stat-size" style="font-size:1.75rem;font-weight:800;color:#34d399;">—</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px;margin-bottom:22px;">
+            <!-- Push Notification Card -->
+            <div class="glass-panel" style="padding:22px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                <h3 style="margin:0;">Push Notification to Seeder App</h3>
+                <span style="font-size:0.72rem;background:rgba(127,86,217,0.2);color:#c4b5fd;padding:4px 10px;border-radius:999px;font-weight:600;">Android Alerts</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="input-group">
+                  <label>Notification Title</label>
+                  <input type="text" id="seeder-notif-title" placeholder="e.g. New Seeder Update Available!" />
+                </div>
+                <div class="input-group">
+                  <label>Message</label>
+                  <textarea id="seeder-notif-body" rows="3" placeholder="Write the message users will see on their phone..." style="width:100%;box-sizing:border-box;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;padding:10px 12px;font-family:inherit;resize:vertical;"></textarea>
+                </div>
+                <div style="display:flex;gap:12px;align-items:flex-end;">
+                  <div class="input-group" style="flex:1;">
+                    <label>Tag</label>
+                    <select id="seeder-notif-tag">
+                      <option value="News">News</option>
+                      <option value="Update">Update</option>
+                      <option value="Fix">Bug Fix</option>
+                      <option value="Alert">Alert</option>
+                    </select>
+                  </div>
+                  <button type="button" id="seeder-ai-polish-btn" onclick="polishSeederNotification()" style="background:linear-gradient(135deg,#7F56D9,#D444F1);color:#fff;border:none;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer;white-space:nowrap;">
+                    ✨ AI Polish
+                  </button>
+                  <button class="btn btn-primary" onclick="sendSeederNotification()" style="background:#7F56D9;color:#fff;border:none;padding:11px 20px;border-radius:10px;font-weight:700;cursor:pointer;white-space:nowrap;">
+                    Send Push
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- OTA Update Manager Card -->
+            <div class="glass-panel" style="padding:22px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                <h3 style="margin:0;">App Update &amp; Size Manager</h3>
+                <button class="btn btn-secondary" onclick="copySeederVersionJson()" style="padding:6px 12px;font-size:0.78rem;border-radius:8px;cursor:pointer;">Copy version.json</button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px;">
+                <div class="input-group">
+                  <label>Version</label>
+                  <input type="text" id="seeder-upd-version" placeholder="1.6.2" />
+                </div>
+                <div class="input-group">
+                  <label>Build #</label>
+                  <input type="number" id="seeder-upd-build" placeholder="4" />
+                </div>
+                <div class="input-group">
+                  <label>Size (MB)</label>
+                  <input type="text" id="seeder-upd-size" placeholder="58.9 MB" />
+                </div>
+              </div>
+              <div class="input-group" style="margin-bottom:12px;">
+                <label>APK Download URL</label>
+                <input type="text" id="seeder-upd-url" placeholder="https://github.com/Pavanam4/Seeder/releases/latest/download/seeder-release.apk" />
+              </div>
+              <div class="input-group" style="margin-bottom:14px;">
+                <label>Release Notes</label>
+                <textarea id="seeder-upd-notes" rows="2" placeholder="What's new in this update..." style="width:100%;box-sizing:border-box;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;padding:10px 12px;font-family:inherit;resize:vertical;"></textarea>
+              </div>
+              <button class="btn btn-primary" onclick="saveSeederUpdateConfig()" style="width:100%;background:#10b981;color:#06281e;border:none;padding:12px;border-radius:10px;font-weight:800;cursor:pointer;">
+                Publish Update Config (Live to App)
+              </button>
+            </div>
+          </div>
+
+          <!-- Feedback & Help Reports -->
+          <div class="glass-panel" style="padding:22px;margin-bottom:22px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+              <h3 style="margin:0;">Help &amp; Feedback Reports</h3>
+              <button class="btn btn-secondary" onclick="loadSeederAdmin()" style="padding:6px 14px;font-size:0.8rem;border-radius:8px;cursor:pointer;">Refresh</button>
+            </div>
+            <div id="seeder-feedback-list" style="display:flex;flex-direction:column;gap:10px;">
+              <div style="color:#98A2B3;font-size:0.9rem;">Open the Seeder tab to load feedback reports...</div>
+            </div>
+          </div>
+
+          <!-- Sent Notifications History -->
+          <div class="glass-panel" style="padding:22px;">
+            <h3 style="margin:0 0 14px 0;">Recent Seeder Push Notifications</h3>
+            <div id="seeder-notifs-list" style="display:flex;flex-direction:column;gap:10px;">
+              <div style="color:#98A2B3;font-size:0.9rem;">No notifications loaded yet.</div>
+            </div>
+          </div>
+        </section>
+
       </div>
     </main>
 
@@ -1102,5 +1220,6 @@
 
   <!-- App Script -->
   <script src="app.js?v=fixed"></script>
+  <script src="seeder-admin.js?v=2"></script>
 </body>
 </html>
