@@ -1,8 +1,10 @@
-// Seeder Music Admin Module — uses Seeder's Firestore REST API (playmusic-1bcca)
+// Seeder Music Admin Module — uses Seeder's Supabase (seeder-music) + RTDB + legacy Firestore fallback
 // Kept completely isolated from Basic Wallpaper's Supabase/Firebase project.
 (function () {
   const SEEDER_PROJECT = 'playmusic-1bcca';
   const FS_BASE = `https://firestore.googleapis.com/v1/projects/${SEEDER_PROJECT}/databases/(default)/documents`;
+  const SEEDER_SUPABASE_URL = 'https://olpgzrwgelpimbkskosh.supabase.co/rest/v1';
+  const SEEDER_SUPABASE_KEY = 'sb_publishable_DbOqnKkktGFd7WzIdRBuqw_OAQc9WqZ';
   const RTDB_URL = 'https://playmusic-1bcca-default-rtdb.asia-southeast1.firebasedatabase.app/seeder_analytics.json';
   const RTDB_BASE = 'https://playmusic-1bcca-default-rtdb.asia-southeast1.firebasedatabase.app/seeder_analytics';
 
@@ -61,6 +63,19 @@
     const ms = Date.parse(isoStr);
     if (Number.isNaN(ms)) return false;
     return Date.now() - ms <= windowMs;
+  }
+
+  async function fetchSupabaseTable(table, limit = 300) {
+    try {
+      const res = await fetch(`${SEEDER_SUPABASE_URL}/${table}?select=*&limit=${limit}`, {
+        headers: { apikey: SEEDER_SUPABASE_KEY },
+      });
+      if (!res.ok) return null;
+      const rows = await res.json();
+      return Array.isArray(rows) ? rows : null;
+    } catch (_) {
+      return null;
+    }
   }
 
   async function fetchCollectionDocs(collection, pageSize = 200) {
@@ -409,11 +424,22 @@
 
     if (shouldFetchSlow) {
       _analyticsState.quotaExceeded = false;
-      const [b, s, u] = await Promise.all([
-        fetchCollectionDocs('seeder_device_bindings', 200),
-        fetchCollectionDocs('seeder_sessions', 300),
-        fetchCollectionDocs('users', 200),
+      let [b, s, u] = await Promise.all([
+        fetchSupabaseTable('seeder_device_bindings', 300),
+        fetchSupabaseTable('seeder_sessions', 500),
+        fetchSupabaseTable('seeder_users', 300),
       ]);
+      // Legacy Firestore fallback only if Supabase returned null
+      if (b === null || s === null || u === null) {
+        const [fbB, fbS, fbU] = await Promise.all([
+          b === null ? fetchCollectionDocs('seeder_device_bindings', 200) : Promise.resolve(null),
+          s === null ? fetchCollectionDocs('seeder_sessions', 300) : Promise.resolve(null),
+          u === null ? fetchCollectionDocs('users', 200) : Promise.resolve(null),
+        ]);
+        if (b === null && fbB !== null) b = fbB;
+        if (s === null && fbS !== null) s = fbS;
+        if (u === null && fbU !== null) u = fbU;
+      }
       if (b !== null) _analyticsState.cachedBindings = b;
       if (s !== null) _analyticsState.cachedSessions = s;
       if (u !== null) _analyticsState.cachedUsers = u;
@@ -442,6 +468,24 @@
     const newAccountsToday = [];
 
     for (const u of userDocs) {
+      if (u && !u.fields) {
+        const uid = u.id || '';
+        if (!uid) continue;
+        const pf = u.profile || {};
+        const displayName = pf.displayName || uid;
+        const email = pf.email || '';
+        const createdIso = pf.createdAt || u.updated_at || '';
+        accountMap.set(uid, { displayName, email, createdIso });
+        if (isoToLocalDateKey(createdIso) === todayKey) {
+          newAccountsToday.push({
+            type: 'account',
+            title: displayName,
+            sub: email || uid,
+            time: createdIso,
+          });
+        }
+        continue;
+      }
       const uid = u.name.split('/').pop();
       const f = u.fields || {};
       const pf = f.profile?.mapValue?.fields || {};
@@ -513,6 +557,24 @@
     };
 
     for (const doc of sessionDocs) {
+      if (doc && !doc.fields) {
+        if ((doc.platform || '') !== 'android') continue;
+        const devId = doc.device_id || '';
+        const userId = doc.user_id || '';
+        const uInfo = accountMap.get(userId) || {};
+        const inferredEmail = userId.startsWith('google:') ? userId.slice(7) : (uInfo.email || '');
+        const devName = doc.device_name || 'Android Phone';
+        upsertDevice(devId, {
+          deviceLabel: devName === 'localhost' ? 'Android Phone' : devName,
+          userId,
+          userName: uInfo.displayName || (inferredEmail ? inferredEmail.split('@')[0] : 'Listener'),
+          userEmail: inferredEmail,
+          authState: 'signed_in',
+          firstSeenAt: doc.created_at || '',
+          lastSeenAt: doc.last_active || '',
+        });
+        continue;
+      }
       const f = doc.fields || {};
       if (fsGetString(f, 'platform', '') !== 'android') continue;
       const devId = fsGetString(f, 'deviceId', '');
@@ -532,6 +594,18 @@
     }
 
     for (const doc of bindingDocs) {
+      if (doc && !doc.fields) {
+        const devId = doc.device_id || '';
+        upsertDevice(devId, {
+          userId: doc.user_id || '',
+          userName: doc.display_name || 'Listener',
+          userEmail: doc.email || '',
+          authState: doc.active !== false ? 'signed_in' : 'guest',
+          firstSeenAt: doc.updated_at || '',
+          lastSeenAt: doc.updated_at || '',
+        });
+        continue;
+      }
       const f = doc.fields || {};
       const devId = fsGetString(f, 'deviceId', doc.name.split('/').pop());
       upsertDevice(devId, {
