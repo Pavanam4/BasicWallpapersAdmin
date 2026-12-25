@@ -839,27 +839,273 @@
         <section class="tab-content" id="tab-seeder">
           <!-- Stats Row -->
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:22px;">
-            <div class="glass-panel" style="padding:18px 20px;">
-              <div style="font-size:0.75rem;color:#98A2B3;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">Feedback Reports</div>
-              <div id="seeder-stat-feedback" style="font-size:1.75rem;font-weight:800;color:#fff;">—</div>
+            <div class="glass-panel" style="padding:18px 20px;border:1px solid rgba(56,189,248,0.22);">
+              <div style="font-size:0.75rem;color:#98A2B3;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">Website Loaded (All-Time)</div>
+              <div id="seeder-stat-web-opens" style="font-size:1.75rem;font-weight:800;color:#38bdf8;">—</div>
+              <div id="seeder-stat-web-sub" style="font-size:0.74rem;color:#94a3b8;margin-top:4px;">Loading visitors...</div>
             </div>
-            <div class="glass-panel" style="padding:18px 20px;">
-              <div style="font-size:0.75rem;color:#98A2B3;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">Notifications Sent</div>
-              <div id="seeder-stat-notifs" style="font-size:1.75rem;font-weight:800;color:#fff;">—</div>
+            <div class="glass-panel" style="padding:18px 20px;border:1px solid rgba(52,211,153,0.25);">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-size:0.75rem;color:#98A2B3;text-transform:uppercase;letter-spacing:0.6px;">Live Users Now</span>
+                <span style="width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;"></span>
+              </div>
+              <div id="seeder-stat-live-now" style="font-size:1.75rem;font-weight:800;color:#34d399;">—</div>
+              <div id="seeder-stat-live-sub" style="font-size:0.74rem;color:#94a3b8;margin-top:4px;">App + Website</div>
+            </div>
+            <div class="glass-panel" style="padding:18px 20px;border:1px solid rgba(251,191,36,0.22);">
+              <div style="font-size:0.75rem;color:#98A2B3;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">Apps Installed / Deleted</div>
+              <div style="display:flex;align-items:baseline;gap:8px;">
+                <span id="seeder-stat-installs" style="font-size:1.75rem;font-weight:800;color:#FBBF24;">—</span>
+                <span style="font-size:0.84rem;color:#f87171;font-weight:700;">/ <span id="seeder-stat-deleted">—</span> del</span>
+              </div>
+              <div id="seeder-stat-installs-sub" style="font-size:0.74rem;color:#94a3b8;margin-top:4px;">Active vs >7d uninstalled</div>
+            </div>
+            <div class="glass-panel" style="padding:18px 20px;border:1px solid rgba(244,114,182,0.24);">
+              <div style="font-size:0.75rem;color:#98A2B3;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">APK Downloads (Permanent)</div>
+              <div id="seeder-stat-apk-clicks" style="font-size:1.75rem;font-weight:800;color:#f472b6;">—</div>
+              <div id="seeder-stat-accounts-sub" style="font-size:0.74rem;color:#94a3b8;margin-top:4px;">0 today · 0 accounts</div>
             </div>
             <div class="glass-panel" style="padding:18px 20px;">
               <div style="font-size:0.75rem;color:#98A2B3;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">Latest Version</div>
               <div id="seeder-stat-version" style="font-size:1.75rem;font-weight:800;color:#a78bfa;">—</div>
+              <div id="seeder-stat-size" style="font-size:0.74rem;color:#34d399;margin-top:4px;">—</div>
             </div>
             <div class="glass-panel" style="padding:18px 20px;">
-              <div style="font-size:0.75rem;color:#98A2B3;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">Update Size</div>
-              <div id="seeder-stat-size" style="font-size:1.75rem;font-weight:800;color:#34d399;">—</div>
+              <div style="font-size:0.75rem;color:#98A2B3;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">Feedback &amp; Alerts</div>
+              <div style="display:flex;align-items:baseline;gap:10px;">
+                <span id="seeder-stat-feedback" style="font-size:1.75rem;font-weight:800;color:#fff;">—</span>
+                <span style="font-size:0.82rem;color:#94a3b8;">/ <strong id="seeder-stat-notifs" style="color:#c4b5fd;">—</strong> sent</span>
+              </div>
+              <div style="font-size:0.74rem;color:#94a3b8;margin-top:4px;">User reports / Push</div>
+            </div>
+          </div>
+
+          <!-- Seeder Section Organizer Pills -->
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;" id="seeder-section-pills">
+            <button type="button" class="seeder-sec-pill active" data-sec="all" onclick="filterSeederSection('all')" style="background:#FBBF24;color:#0A0A0C;border:none;padding:8px 15px;border-radius:999px;font-size:0.8rem;font-weight:800;cursor:pointer;">All Sections</button>
+            <button type="button" class="seeder-sec-pill" data-sec="newusers" onclick="filterSeederSection('newusers')" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);padding:8px 15px;border-radius:999px;font-size:0.8rem;font-weight:700;cursor:pointer;">✨ New Users Today</button>
+            <button type="button" class="seeder-sec-pill" data-sec="analytics" onclick="filterSeederSection('analytics')" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);padding:8px 15px;border-radius:999px;font-size:0.8rem;font-weight:700;cursor:pointer;">📡 Live Traffic &amp; Devices</button>
+            <button type="button" class="seeder-sec-pill" data-sec="seasonal" onclick="filterSeederSection('seasonal')" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);padding:8px 15px;border-radius:999px;font-size:0.8rem;font-weight:700;cursor:pointer;">❄️ Seasonal Themes</button>
+            <button type="button" class="seeder-sec-pill" data-sec="notifications" onclick="filterSeederSection('notifications')" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);padding:8px 15px;border-radius:999px;font-size:0.8rem;font-weight:700;cursor:pointer;">🔔 Notifications</button>
+            <button type="button" class="seeder-sec-pill" data-sec="updates" onclick="filterSeederSection('updates')" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);padding:8px 15px;border-radius:999px;font-size:0.8rem;font-weight:700;cursor:pointer;">🚀 App Updates</button>
+            <button type="button" class="seeder-sec-pill" data-sec="feedback" onclick="filterSeederSection('feedback')" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);padding:8px 15px;border-radius:999px;font-size:0.8rem;font-weight:700;cursor:pointer;">💬 Feedback</button>
+          </div>
+
+          <!-- SECTION 0A: NEW USERS & TODAY'S ANALYTICS -->
+          <div class="seeder-section-block" data-section="newusers" style="margin-bottom:24px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+              <div>
+                <h2 style="margin:0;font-size:1.1rem;font-weight:800;color:#fff;">✨ New Users &amp; Today's Analytics (<span id="seeder-today-date-label">Today</span>)</h2>
+                <p style="margin:3px 0 0 0;color:#98A2B3;font-size:0.82rem;">Today's new website visitors, new Android installs, APK download clicks &amp; new accounts.</p>
+              </div>
+              <span id="seeder-today-total-pill" style="font-size:0.75rem;font-weight:800;padding:5px 12px;border-radius:999px;background:rgba(251,191,36,0.16);color:#FBBF24;">0 New Today</span>
+            </div>
+
+            <div class="glass-panel" style="padding:18px 20px;border:1px solid rgba(251,191,36,0.22);">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:16px;">
+                <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:11px 13px;">
+                  <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;">Website Loads Today</div>
+                  <div id="seeder-new-web-loads-today" style="font-size:1.35rem;font-weight:800;color:#38bdf8;margin-top:2px;">0</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:11px 13px;">
+                  <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;">New Web Visitors Today</div>
+                  <div id="seeder-new-web-visitors-today" style="font-size:1.35rem;font-weight:800;color:#6ee7b7;margin-top:2px;">0</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:11px 13px;">
+                  <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;">APK Clicks Today</div>
+                  <div id="seeder-new-apk-clicks-today" style="font-size:1.35rem;font-weight:800;color:#f472b6;margin-top:2px;">0</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:11px 13px;">
+                  <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;">New App Installs Today</div>
+                  <div id="seeder-new-installs-today" style="font-size:1.35rem;font-weight:800;color:#FBBF24;margin-top:2px;">0</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:11px 13px;">
+                  <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;">App Opens Today</div>
+                  <div id="seeder-app-opens-today" style="font-size:1.35rem;font-weight:800;color:#c4b5fd;margin-top:2px;">0</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:11px 13px;">
+                  <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;">New Accounts Today</div>
+                  <div id="seeder-new-accounts-today" style="font-size:1.35rem;font-weight:800;color:#34d399;margin-top:2px;">0</div>
+                </div>
+              </div>
+              <div id="seeder-new-users-today-list" style="display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto;">
+                <div style="color:#98A2B3;font-size:0.86rem;">Loading today's new users...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 0B: REAL-TIME WEBSITE TRAFFIC & INSTALLED ANDROID APPS -->
+          <div class="seeder-section-block" data-section="analytics" style="margin-bottom:24px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+              <div>
+                <h2 style="margin:0;font-size:1.12rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:10px;">
+                  <span>📡 Real-Time Website Traffic &amp; Installed Apps</span>
+                  <span id="seeder-live-badge" style="font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(52,211,153,0.16);color:#34d399;border:1px solid rgba(52,211,153,0.35);">● LIVE REAL-TIME</span>
+                </h2>
+                <p id="seeder-analytics-updated" style="margin:3px 0 0 0;color:#98A2B3;font-size:0.82rem;">Syncing live website opens, APK download clicks, and Android app device telemetry...</p>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <button type="button" id="seeder-live-toggle-btn" onclick="toggleSeederLiveSync()" style="background:rgba(52,211,153,0.16);border:1px solid rgba(52,211,153,0.35);color:#6ee7b7;padding:7px 13px;border-radius:9px;font-size:0.78rem;font-weight:700;cursor:pointer;">Pause Auto-Sync</button>
+                <button type="button" onclick="loadSeederLiveAnalytics(true)" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:#fff;padding:7px 14px;border-radius:9px;font-size:0.78rem;font-weight:700;cursor:pointer;">Refresh Now</button>
+              </div>
+            </div>
+
+            <!-- Website Traffic & App Install Breakdown Bar -->
+            <div class="glass-panel" style="padding:16px 20px;margin-bottom:18px;border:1px solid rgba(56,189,248,0.18);">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;">
+                <div>
+                  <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;">Total Web Loads</div>
+                  <div id="seeder-web-today" style="font-size:1.25rem;font-weight:800;color:#fff;margin-top:2px;">0</div>
+                </div>
+                <div>
+                  <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;">Unique Visitors</div>
+                  <div id="seeder-web-unique" style="font-size:1.25rem;font-weight:800;color:#38bdf8;margin-top:2px;">0</div>
+                </div>
+                <div>
+                  <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;">Mobile / Desktop</div>
+                  <div id="seeder-web-mobile" style="font-size:1.15rem;font-weight:800;color:#FBBF24;margin-top:3px;">0 / 0</div>
+                </div>
+                <div>
+                  <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;">Active Installed</div>
+                  <div id="seeder-app-installed-active" style="font-size:1.25rem;font-weight:800;color:#34d399;margin-top:2px;">0</div>
+                </div>
+                <div>
+                  <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;">Deleted / Inactive</div>
+                  <div id="seeder-app-deleted-count" style="font-size:1.25rem;font-weight:800;color:#f87171;margin-top:2px;">0</div>
+                </div>
+                <div>
+                  <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;">Total App Opens</div>
+                  <div id="seeder-app-total-opens" style="font-size:1.25rem;font-weight:800;color:#c4b5fd;margin-top:2px;">0</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Devices & Website Visitors Split Grid -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px;">
+              <!-- Installed App Phones -->
+              <div class="glass-panel" style="padding:20px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                  <div>
+                    <h3 style="margin:0;font-size:1rem;">📱 Installed Android Apps (<span id="seeder-devices-count">0</span>)</h3>
+                    <span style="font-size:0.75rem;color:#94a3b8;">Hardware model, OS, version, installed vs deleted &amp; live song</span>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;" id="seeder-device-filter-pills">
+                    <button type="button" onclick="setSeederDeviceFilter('all')" data-df="all" style="background:#FBBF24;color:#0A0A0C;border:none;padding:4px 10px;border-radius:999px;font-size:0.72rem;font-weight:800;cursor:pointer;">All</button>
+                    <button type="button" onclick="setSeederDeviceFilter('live')" data-df="live" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);padding:4px 10px;border-radius:999px;font-size:0.72rem;font-weight:700;cursor:pointer;">Live</button>
+                    <button type="button" onclick="setSeederDeviceFilter('installed')" data-df="installed" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);padding:4px 10px;border-radius:999px;font-size:0.72rem;font-weight:700;cursor:pointer;">Installed</button>
+                    <button type="button" onclick="setSeederDeviceFilter('deleted')" data-df="deleted" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);padding:4px 10px;border-radius:999px;font-size:0.72rem;font-weight:700;cursor:pointer;">Deleted</button>
+                    <button type="button" onclick="setSeederDeviceFilter('signed')" data-df="signed" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);padding:4px 10px;border-radius:999px;font-size:0.72rem;font-weight:700;cursor:pointer;">Signed In</button>
+                  </div>
+                </div>
+                <input type="text" id="seeder-device-search" oninput="renderSeederAnalyticsLists()" placeholder="Search phone model, name, email, version..." style="width:100%;box-sizing:border-box;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:9px;color:#fff;padding:8px 12px;font-size:0.82rem;margin-bottom:12px;outline:none;" />
+                <div id="seeder-devices-list" style="display:flex;flex-direction:column;gap:9px;max-height:460px;overflow-y:auto;padding-right:4px;">
+                  <div style="color:#98A2B3;font-size:0.88rem;">Loading installed devices...</div>
+                </div>
+              </div>
+
+              <!-- Website Opens & Visitors -->
+              <div class="glass-panel" style="padding:20px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                  <div>
+                    <h3 style="margin:0;font-size:1rem;">🌐 Website Visitors (<span id="seeder-web-visitors-count">0</span>)</h3>
+                    <span style="font-size:0.75rem;color:#94a3b8;">Who opened the site, page visited &amp; APK download clicks</span>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;" id="seeder-web-filter-pills">
+                    <button type="button" onclick="setSeederWebFilter('all')" data-wf="all" style="background:#38bdf8;color:#082f49;border:none;padding:4px 10px;border-radius:999px;font-size:0.72rem;font-weight:800;cursor:pointer;">All</button>
+                    <button type="button" onclick="setSeederWebFilter('live')" data-wf="live" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);padding:4px 10px;border-radius:999px;font-size:0.72rem;font-weight:700;cursor:pointer;">On Site</button>
+                    <button type="button" onclick="setSeederWebFilter('apk')" data-wf="apk" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);padding:4px 10px;border-radius:999px;font-size:0.72rem;font-weight:700;cursor:pointer;">APK Clicked</button>
+                    <button type="button" onclick="setSeederWebFilter('mobile')" data-wf="mobile" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);padding:4px 10px;border-radius:999px;font-size:0.72rem;font-weight:700;cursor:pointer;">Mobile</button>
+                  </div>
+                </div>
+                <div id="seeder-web-visitors-list" style="display:flex;flex-direction:column;gap:9px;max-height:506px;overflow-y:auto;padding-right:4px;">
+                  <div style="color:#98A2B3;font-size:0.88rem;">Loading website visitors...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 1: SEASONAL THEMES -->
+          <div class="seeder-section-block" data-section="seasonal" style="margin-bottom:24px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <div>
+                <h2 style="margin:0;font-size:1.1rem;font-weight:800;color:#fff;">❄️ Seasonal Themes</h2>
+                <p style="margin:3px 0 0 0;color:#98A2B3;font-size:0.82rem;">All holiday &amp; limited-time app experiences live in this section.</p>
+              </div>
+              <span id="seeder-xmas-status-pill" style="font-size:0.76rem;font-weight:800;padding:5px 12px;border-radius:999px;background:rgba(52,211,153,0.18);color:#6ee7b7;">Loading...</span>
+            </div>
+
+            <!-- Christmas Theme Card -->
+            <div class="glass-panel" style="padding:22px;border:1px solid rgba(251,191,36,0.22);">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+                <div>
+                  <h3 style="margin:0;">🎄 Christmas Theme Pack</h3>
+                  <p style="margin:4px 0 0 0;color:#98A2B3;font-size:0.83rem;">Includes: Startup Vinyl Wreath Loading • Top Gift Box • Snowfall &amp; Island Drift • Flying Santa • Library/Search Holiday Footers • Seasonal Palettes</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" onclick="setSeederChristmasEnabled(true)" style="background:rgba(52,211,153,0.18);border:1px solid rgba(52,211,153,0.35);color:#6ee7b7;padding:9px 14px;border-radius:10px;font-weight:700;cursor:pointer;">
+                    Enable Christmas
+                  </button>
+                  <button type="button" onclick="setSeederChristmasEnabled(false)" style="background:rgba(239,68,68,0.18);border:1px solid rgba(239,68,68,0.35);color:#f87171;padding:9px 14px;border-radius:10px;font-weight:700;cursor:pointer;">
+                    Remove All Christmas UI
+                  </button>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px;">
+                <div class="input-group">
+                  <label>Christmas Theme Mode</label>
+                  <select id="seeder-xmas-enabled">
+                    <option value="true">Enabled (Active for Christmas)</option>
+                    <option value="false">Disabled / Removed (Normal Theme)</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label>Automatic Smart Music Alerts</label>
+                  <select id="seeder-smart-notifs-enabled">
+                    <option value="true">Enabled (Non-spam personalized)</option>
+                    <option value="false">Paused for all users</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Scheduled Christmas Message & Time Changer -->
+              <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px;margin-bottom:16px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                  <strong style="color:#FBBF24;font-size:0.9rem;">⏰ Scheduled Christmas Message &amp; Time Changer</strong>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" onclick="setXmasPresetMidnight()" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0;padding:5px 10px;border-radius:8px;font-size:0.74rem;font-weight:600;cursor:pointer;">12:00 AM (Dec 25)</button>
+                    <button type="button" onclick="setXmasPresetNextMinute()" style="background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.3);color:#FBBF24;padding:5px 10px;border-radius:8px;font-size:0.74rem;font-weight:700;cursor:pointer;">Set 2 Mins From Now</button>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px;">
+                  <div class="input-group">
+                    <label>Message Date</label>
+                    <input type="date" id="seeder-xmas-date" value="2026-12-25" />
+                  </div>
+                  <div class="input-group">
+                    <label>Message Time (Local)</label>
+                    <input type="time" id="seeder-xmas-time" value="00:00" />
+                  </div>
+                  <div class="input-group">
+                    <label>Notification Title</label>
+                    <input type="text" id="seeder-xmas-title" placeholder="🎄 Happy Xmas from Seeder!" value="🎄 Happy Xmas from Seeder!" />
+                  </div>
+                </div>
+                <div class="input-group" style="margin:0;">
+                  <label>Notification Message</label>
+                  <input type="text" id="seeder-xmas-body" placeholder="Wishing you a joyful Christmas! Tap to play your favorite tracks &amp; festive mixes." value="Wishing you a joyful Christmas! Tap to play your favorite tracks &amp; festive mixes." />
+                </div>
+              </div>
+
+              <button type="button" onclick="saveSeederThemeConfig()" style="background:#FBBF24;color:#0A0A0C;border:none;padding:11px 20px;border-radius:10px;font-weight:800;cursor:pointer;">
+                Save Seasonal &amp; Schedule Settings Live
+              </button>
             </div>
           </div>
 
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px;margin-bottom:22px;">
-            <!-- Push Notification Card -->
-            <div class="glass-panel" style="padding:22px;">
+            <!-- SECTION 2: Push Notification Card -->
+            <div class="glass-panel seeder-section-block" data-section="notifications" style="padding:22px;">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
                 <h3 style="margin:0;">Push Notification to Seeder App</h3>
                 <span style="font-size:0.72rem;background:rgba(127,86,217,0.2);color:#c4b5fd;padding:4px 10px;border-radius:999px;font-weight:600;">Android Alerts</span>
@@ -893,8 +1139,8 @@
               </div>
             </div>
 
-            <!-- OTA Update Manager Card -->
-            <div class="glass-panel" style="padding:22px;">
+            <!-- SECTION 3: OTA Update Manager Card -->
+            <div class="glass-panel seeder-section-block" data-section="updates" style="padding:22px;">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
                 <h3 style="margin:0;">App Update &amp; Size Manager</h3>
                 <button class="btn btn-secondary" onclick="copySeederVersionJson()" style="padding:6px 12px;font-size:0.78rem;border-radius:8px;cursor:pointer;">Copy version.json</button>
@@ -927,8 +1173,8 @@
             </div>
           </div>
 
-          <!-- Feedback & Help Reports -->
-          <div class="glass-panel" style="padding:22px;margin-bottom:22px;">
+          <!-- SECTION 4: Feedback & Help Reports -->
+          <div class="glass-panel seeder-section-block" data-section="feedback" style="padding:22px;margin-bottom:22px;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
               <h3 style="margin:0;">Help &amp; Feedback Reports</h3>
               <button class="btn btn-secondary" onclick="loadSeederAdmin()" style="padding:6px 14px;font-size:0.8rem;border-radius:8px;cursor:pointer;">Refresh</button>
@@ -939,7 +1185,7 @@
           </div>
 
           <!-- Sent Notifications History -->
-          <div class="glass-panel" style="padding:22px;">
+          <div class="glass-panel seeder-section-block" data-section="notifications" style="padding:22px;">
             <h3 style="margin:0 0 14px 0;">Recent Seeder Push Notifications</h3>
             <div id="seeder-notifs-list" style="display:flex;flex-direction:column;gap:10px;">
               <div style="color:#98A2B3;font-size:0.9rem;">No notifications loaded yet.</div>
@@ -1220,6 +1466,6 @@
 
   <!-- App Script -->
   <script src="app.js?v=fixed"></script>
-  <script src="seeder-admin.js?v=2"></script>
+  <script src="seeder-admin.js?v=6"></script>
 </body>
 </html>
