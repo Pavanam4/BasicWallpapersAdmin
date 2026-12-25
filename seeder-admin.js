@@ -988,23 +988,25 @@
     if (!pill || !xmasSel) return;
 
     try {
-      const res = await fetch(`${FS_BASE}/seeder_config/theme`);
+      const rtdbThemeUrl = 'https://playmusic-1bcca-default-rtdb.asia-southeast1.firebasedatabase.app/seeder_config/theme.json';
+      const res = await fetch(rtdbThemeUrl, { cache: 'no-store' });
       if (res.ok) {
-        const doc = await res.json();
-        const f = doc.fields || {};
-        const xmasOn = f.christmasEnabled?.booleanValue !== false;
-        const smartOn = f.smartNotifsEnabled?.booleanValue !== false;
-        xmasSel.value = xmasOn ? 'true' : 'false';
-        if (smartSel) smartSel.value = smartOn ? 'true' : 'false';
-        if (titleEl && f.xmasTitle?.stringValue) titleEl.value = f.xmasTitle.stringValue;
-        if (bodyEl && f.xmasBody?.stringValue) bodyEl.value = f.xmasBody.stringValue;
-        if (dateEl && f.xmasScheduleDate?.stringValue) dateEl.value = f.xmasScheduleDate.stringValue;
-        if (timeEl && f.xmasScheduleTime?.stringValue) timeEl.value = f.xmasScheduleTime.stringValue;
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          const xmasOn = data.christmasEnabled !== false;
+          const smartOn = data.smartNotifsEnabled !== false;
+          xmasSel.value = xmasOn ? 'true' : 'false';
+          if (smartSel) smartSel.value = smartOn ? 'true' : 'false';
+          if (titleEl && data.xmasTitle) titleEl.value = data.xmasTitle;
+          if (bodyEl && data.xmasBody) bodyEl.value = data.xmasBody;
+          if (dateEl && data.xmasScheduleDate) dateEl.value = data.xmasScheduleDate;
+          if (timeEl && data.xmasScheduleTime) timeEl.value = data.xmasScheduleTime;
 
-        pill.innerText = xmasOn ? '🎄 Christmas Active' : '🌑 Removed (Normal Dark + Yellow)';
-        pill.style.background = xmasOn ? 'rgba(52,211,153,0.18)' : 'rgba(239,68,68,0.18)';
-        pill.style.color = xmasOn ? '#6ee7b7' : '#f87171';
-        return;
+          pill.innerText = xmasOn ? '🎄 Christmas Active' : '🌑 Removed (Normal Dark + Yellow)';
+          pill.style.background = xmasOn ? 'rgba(52,211,153,0.18)' : 'rgba(239,68,68,0.18)';
+          pill.style.color = xmasOn ? '#6ee7b7' : '#f87171';
+          return;
+        }
       }
     } catch (_) {}
 
@@ -1029,19 +1031,18 @@
     const xmasScheduleTime = (timeEl?.value || '').trim() || '00:00';
 
     try {
-      const res = await fetch(`${FS_BASE}/seeder_config/theme`, {
-        method: 'PATCH',
+      const rtdbThemeUrl = 'https://playmusic-1bcca-default-rtdb.asia-southeast1.firebasedatabase.app/seeder_config/theme.json';
+      const res = await fetch(rtdbThemeUrl, {
+        method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          fields: {
-            christmasEnabled: { booleanValue: !!xmasEnabled },
-            smartNotifsEnabled: { booleanValue: !!smartOn },
-            xmasTitle: fsString(xmasTitle),
-            xmasBody: fsString(xmasBody),
-            xmasScheduleDate: fsString(xmasScheduleDate),
-            xmasScheduleTime: fsString(xmasScheduleTime),
-            updatedAt: fsString(new Date().toISOString()),
-          },
+          christmasEnabled: !!xmasEnabled,
+          smartNotifsEnabled: !!smartOn,
+          xmasTitle,
+          xmasBody,
+          xmasScheduleDate,
+          xmasScheduleTime,
+          updatedAt: new Date().toISOString(),
         }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
